@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>PIXELVAULT — Play Anywhere</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#141a28;--line:#293149;--muted:#9aa5bb;--text:#f4f6fb;--purple:#a18aff;--cyan:#55d9d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#28204b 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 system-ui, sans-serif}
+main{max-width:1150px;margin:auto;padding:22px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 22px;gap:12px}
+.brand{font-size:20px;font-weight:900;letter-spacing:.1em}.tag{color:var(--cyan);font-size:11px;border:1px solid #27504f;border-radius:99px;padding:5px 10px}
+.hero{padding:35px 0 22px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:9px 0;letter-spacing:-.04em}.hero p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 300px;gap:16px}.panel{background:linear-gradient(180deg,#171e2d,#111622);border:1px solid var(--line);border-radius:17px;padding:19px;min-width:0}.panel h2{font-size:17px;margin:0 0 5px}.muted{font-size:13px}
+input,select,button{font:inherit}input,select{width:100%;background:#0b101b;color:white;border:1px solid var(--line);border-radius:10px;padding:11px;margin:5px 0 12px}
+button{border:0;border-radius:10px;background:linear-gradient(110deg,#a18aff,#6b9dff);color:#080a10;padding:10px 14px;font-weight:800;cursor:pointer}button.secondary{background:#20283a;color:white;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.status{background:#0b101b;color:var(--muted);border-radius:10px;padding:10px;margin-top:12px;font-size:12px;min-height:38px}
+.libraryHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.libraryHead input{max-width:250px;margin:0}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.game{border:1px solid var(--line);background:#141b29;border-radius:14px;padding:13px}.cover{height:90px;border-radius:10px;background:linear-gradient(135deg,#302653,#174147);display:grid;place-items:center;font-size:34px;margin-bottom:10px}.game strong{display:block;overflow-wrap:anywhere}.game small{color:var(--muted)}.game button{width:100%;margin-top:10px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+#player{margin-top:16px}#game{height:min(65vh,600px);min-height:300px;background:#000;border-radius:12px;overflow:hidden}
+footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:760px){main{padding:15px}.grid{grid-template-columns:1fr}.hero{padding-top:25px}.panel{padding:15px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">▶ PIXELVAULT</div><div class="tag">COMMUNITY GAME LIBRARY</div></header>
+<section class="hero"><div class="eyebrow">THE RETRO ARCADE, REBUILT</div><h1>Play anywhere.<br>Keep your collection.</h1><p>Browse the shared library and play in your browser. Games are added by the site owner.</p></section>
+<div class="grid">
+<section class="panel"><h2>Game library</h2><p class="muted">Choose a game below to launch it.</p><div class="libraryHead"><strong>Available games</strong><input id="search" placeholder="Search games…" aria-label="Search games"></div><div id="games" class="games"></div><div id="empty" class="empty">No games have been added yet.</div><div id="player" class="hidden"><div class="actions" style="justify-content:space-between;align-items:center;margin:12px 0"><strong id="nowPlaying">Now playing</strong><button class="secondary" id="closePlayer">Close player</button></div><div id="game"></div></div></section>
+<aside class="panel"><h2>Owner access</h2><p class="muted">Only the site owner can add games. Sign in with the owner account.</p>
+<div id="signedOut"><label class="muted" for="email">Owner email</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"><label class="muted" for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"><div class="actions"><button id="login">Sign in</button><button class="secondary" id="signup">Create owner account</button></div></div>
+<div id="signedIn" class="hidden"><div class="status" id="who"></div><h3 style="font-size:14px">Upload a game</h3><label class="muted" for="title">Display name</label><input id="title" placeholder="Game title"><label class="muted" for="system">Console</label><select id="system"><option value="nes">NES</option><option value="snes">SNES</option><option value="gb">Game Boy / Color</option><option value="gba">Game Boy Advance</option><option value="nds">Nintendo DS</option><option value="n64">Nintendo 64</option><option value="psx">PlayStation 1</option><option value="psp">PSP</option><option value="segaMD">Sega Genesis</option><option value="segaMS">Master System</option><option value="segaGG">Game Gear</option><option value="atari2600">Atari 2600</option><option value="atari7800">Atari 7800</option><option value="lynx">Atari Lynx</option><option value="pce">PC Engine</option><option value="arcade">Arcade</option><option value="vice_x64sc">Commodore 64</option></select><label class="muted" for="rom">Game file</label><input id="rom" type="file"><div class="actions"><button id="upload">Upload to public library</button><button class="secondary" id="logout">Sign out</button></div></div>
+<div id="ownerStatus" class="status">Connect the project settings to activate the site.</div><p class="muted">Upload only game files you own or have permission to distribute. Public library files can be downloaded by visitors.</p></aside>
+</div>
+<footer>PIXELVAULT · Owner-managed game library · Use only lawfully distributable game files.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* CONFIG: fill these values from your Supabase project and keep the admin email private-ish.
+   Database/storage permissions are enforced by the SQL policies, not just this page. */
+const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const ADMIN_EMAIL="YOUR_OWNER_EMAIL";
+const EMULATOR_DATA="https://cdn.emulatorjs.org/stable/data/";
+const $=id=>document.getElementById(id);
+let sb=null, games=[], selectedGame=null, emulatorScript=null;
+const status=(s)=>$("ownerStatus").textContent=s;
+const isConfigured=()=>SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.startsWith("YOUR_")&&!ADMIN_EMAIL.startsWith("YOUR_");
+if(window.supabase&&isConfigured()){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);restoreSession();loadGames()}else{status("Setup needed: add your Supabase URL, anon key and owner email in the site configuration.")}
+async function restoreSession(){const {data}=await sb.auth.getSession();showSession(data.session)}
+function showSession(session){let owner=!!session&&session.user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();$("signedOut").classList.toggle("hidden",owner);$("signedIn").classList.toggle("hidden",!owner);if(owner)$("who").textContent="Signed in as "+session.user.email}
+$("login").onclick=async()=>{let {error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});status(error?error.message:"Signed in.");restoreSession()};
+$("signup").onclick=async()=>{let {error}=await sb.auth.signUp({email:$("email").value,password:$("password").value});status(error?error.message:"Check your email to confirm the account, then sign in. Use the owner email configured in the site.")};
+$("logout").onclick=async()=>{await sb.auth.signOut();showSession(null);status("Signed out.")};
+sb?.auth.onAuthStateChange((_event,session)=>showSession(session));
+async function loadGames(){if(!sb)return;let {data,error}=await sb.from("games").select("*").order("created_at",{ascending:false});if(error){status("Could not load library: "+error.message);return}games=data||[];render()}
+function render(){let q=$("search").value.toLowerCase(),list=games.filter(g=>(g.title+" "+g.system).toLowerCase().includes(q));$("games").innerHTML="";$("empty").classList.toggle("hidden",list.length>0);for(let g of list){let card=document.createElement("article");card.className="game";let cover=document.createElement("div");cover.className="cover";cover.textContent="🕹️";let title=document.createElement("strong");title.textContent=g.title;let meta=document.createElement("small");meta.textContent=g.system.toUpperCase();let btn=document.createElement("button");btn.textContent="Play game";btn.onclick=()=>play(g);card.append(cover,title,meta,btn);$("games").append(card)}}
+$("search").oninput=render;
+$("upload").onclick=async()=>{let {data:{session}}=await sb.auth.getSession();if(!session||session.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){status("Owner sign-in required.");return}let file=$("rom").files[0],title=$("title").value.trim(),system=$("system").value;if(!file||!title){status("Add a title and choose a game file.");return}if(file.size>50*1024*1024){status("This file is over 50 MB. The free storage tier may not accept it.");return}$("upload").disabled=true;status("Uploading game file…");let safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=crypto.randomUUID()+"-"+safe;let up=await sb.storage.from("roms").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});if(up.error){status("Upload failed: "+up.error.message);$("upload").disabled=false;return}let ins=await sb.from("games").insert({title,system,storage_path:path,original_filename:file.name});if(ins.error){await sb.storage.from("roms").remove([path]);status("Could not add game to library: "+ins.error.message)}else{status("Game uploaded and added to the public library.");$("title").value="";$("rom").value="";await loadGames()}$("upload").disabled=false};
+async function play(g){selectedGame=g;let {data}=sb.storage.from("roms").getPublicUrl(g.storage_path);$("player").classList.remove("hidden");$("nowPlaying").textContent="Now playing · "+g.title;$("game").innerHTML="";if(emulatorScript)emulatorScript.remove();window.EJS_player="#game";window.EJS_gameName=g.title;window.EJS_gameUrl=data.publicUrl;window.EJS_core=g.system;window.EJS_pathtodata=EMULATOR_DATA;window.EJS_startOnLoaded=true;window.EJS_onGameStart=()=>status("Emulator started.");emulatorScript=document.createElement("script");emulatorScript.src=EMULATOR_DATA+"loader.js";emulatorScript.onerror=()=>status("Emulator engine failed to load. Check your internet connection.");document.body.appendChild(emulatorScript);$("player").scrollIntoView({behavior:"smooth"})}
+$("closePlayer").onclick=()=>{$("player").classList.add("hidden");$("game").innerHTML="";if(emulatorScript)emulatorScript.remove()};
+</script></body></html>
